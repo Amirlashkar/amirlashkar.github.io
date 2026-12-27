@@ -1,0 +1,137 @@
+{
+  "name": "Amirreza Lashkarboluki",
+  "updated": "November 2026",
+  "location": "Tehran, Iran",
+  "email": "amireza1422@gmail.com",
+  "github_url": "https://github.com/Amirlashkar",
+  "github_label": "github.com/Amirlashkar",
+  "linkedin_url": "https://www.linkedin.com/in/amirreza-lashkarboluki-2b0382228/",
+  "linkedin_label": "linkedin.com/in/amirreza-lashkarboluki",
+  "experience": [
+    {
+      "role": "AI & Backend Developer",
+      "org": "Novatech",
+      "meta": "Remote",
+      "period": "2023–2024",
+      "points": [
+        "Trained a crime-detection model combining convolutional and recurrent neural networks on AWS SageMaker.",
+        "Collected and analyzed Canadian college basketball data for coaches to use in performance analysis."
+      ]
+    },
+    {
+      "role": "Data Scientist",
+      "org": "Tiva Innovative Solution",
+      "meta": "On-site",
+      "period": "2022–2023",
+      "points": [
+        "Preprocessed voice recordings and trained models to study acoustic indicators associated with depression.",
+        "Built a web app that let users explore Canadian soil data and identify locations suited to particular crops."
+      ]
+    }
+  ],
+  "awards": [
+    {
+      "title": "First place, Computer-Aided Autism Detection AI Design",
+      "issuer": "National Brain Mapping Laboratory",
+      "year": "2022"
+    },
+    {
+      "title": "Second place, DataDays — time-series anomaly detection challenge",
+      "issuer": "",
+      "year": "2023"
+    }
+  ],
+  "variants": [
+    {
+      "key": "applied",
+      "label": "Applied ML",
+      "role": "Applied Machine Learning Engineer",
+      "focus": "Python & PyTorch",
+      "summary": "Machine learning engineer with experience training CNN/RNN models on AWS SageMaker and building web applications for data analysis. Selected projects include a brain MRI anomaly detector and a FastAPI assistant for answering questions about PDF documents.",
+      "projects_title": "Selected projects",
+      "projects": [
+        {
+          "name": "Brain MRI anomaly detection",
+          "period": "May–Aug 2024",
+          "description": "Built a slice-based 2D U-Net variant for T1, T2 and T2-FLAIR scans. Combined structural similarity (SSIM) and L1 distance in the training loss.",
+          "tags": ["PyTorch", "U-Net", "Medical imaging"],
+          "link_label": "Code",
+          "link_url": "https://github.com/Amirlashkar/Brain_MRI_anomaly_UNET"
+        },
+        {
+          "name": "PDF question-answering assistant",
+          "period": "",
+          "description": "Built a FastAPI service that uses retrieval-augmented generation (RAG) to answer questions about PDF documents.",
+          "tags": ["FastAPI", "RAG", "LLMs"]
+        },
+        {
+          "name": "EEG preprocessing",
+          "period": "Dec 2024–Jan 2025",
+          "description": "Used MNE to re-reference and band-pass filter EEG signals, reduce artifacts with independent component analysis, and visualize the processed signals.",
+          "tags": ["MNE", "EEG", "ICA"]
+        }
+      ],
+      "education_title": "Education",
+      "education": [
+        {
+          "school": "University of Tehran",
+          "degree": "Master’s studies in Artificial Intelligence",
+          "period": "2026–present"
+        }
+      ],
+      "additional": [],
+      "skills": [
+        {"group": "Languages & frameworks", "items": ["Python", "PyTorch", "OpenCV", "MNE", "FastAPI"]},
+        {"group": "Cloud & tooling", "items": ["AWS SageMaker", "Docker", "Git", "Linux"]}
+      ],
+      "pdf": "static/pdf/Amirreza_Lashkarboluki_Applied_ML.pdf"
+    },
+    {
+      "key": "medical",
+      "label": "Medical AI",
+      "role": "Medical AI Research Assistant",
+      "focus": "Neuroimaging & EEG",
+      "summary": "Artificial intelligence master’s student at the University of Tehran with project experience in brain MRI anomaly detection and EEG preprocessing. Previously trained models on voice recordings to study acoustic indicators associated with depression.",
+      "projects_title": "Selected research projects",
+      "projects": [
+        {
+          "name": "Brain MRI anomaly detection",
+          "period": "May–Aug 2024",
+          "description": "Built a slice-based 2D U-Net variant for T1, T2 and T2-FLAIR scans. Combined structural similarity (SSIM) and L1 distance in the training loss.",
+          "tags": ["PyTorch", "U-Net", "Medical imaging"],
+          "link_label": "Code",
+          "link_url": "https://github.com/Amirlashkar/Brain_MRI_anomaly_UNET"
+        },
+        {
+          "name": "EEG preprocessing",
+          "period": "Dec 2024–Jan 2025",
+          "description": "Used MNE to re-reference and band-pass filter EEG signals, reduce artifacts with independent component analysis, and visualize the processed signals.",
+          "tags": ["MNE", "EEG", "ICA"]
+        }
+      ],
+      "education_title": "Education & training",
+      "education": [
+        {
+          "school": "University of Tehran",
+          "degree": "Master’s studies in Artificial Intelligence",
+          "period": "2026–present"
+        },
+        {
+          "school": "Shahid Beheshti University of Medical Sciences",
+          "degree": "",
+          "period": "2019–2023"
+        }
+      ],
+      "additional": [
+        {"name": "Computational Neuroscience", "where": "Neuromatch Academy", "year": "2022"},
+        {"name": "Comprehensive MRI course", "where": "National Brain Mapping Laboratory", "year": "2022"}
+      ],
+      "skills": [
+        {"group": "Core", "items": ["Python", "PyTorch", "MNE", "OpenCV"]},
+        {"group": "Domains", "items": ["MRI preprocessing", "EEG signal processing", "Audio preprocessing"]},
+        {"group": "Tooling", "items": ["Git", "Linux"]}
+      ],
+      "pdf": "static/pdf/Amirreza_Lashkarboluki_Medical_AI.pdf"
+    }
+  ]
+}

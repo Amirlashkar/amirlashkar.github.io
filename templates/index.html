@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.CV.Name}} — {{.Variant.Role}}</title>
+  <meta name="description" content="{{.Variant.Summary}}">
+  <meta name="author" content="{{.CV.Name}}">
+  <meta property="og:title" content="{{.CV.Name}} — {{.Variant.Role}}">
+  <meta property="og:description" content="{{.Variant.Summary}}">
+  <meta property="og:type" content="profile">
+  <link rel="icon" type="image/svg+xml" href="static/favicon.svg">
+  <link rel="stylesheet" href="static/fonts/fonts.css">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap masthead__inner">
+      <div class="masthead__id">
+        <span class="monogram" aria-hidden="true">{{initials .CV.Name}}</span>
+        <span class="masthead__name">{{.CV.Name}}</span>
+      </div>
+      <span class="masthead__meta">Curriculum Vitae · {{.CV.Updated}}</span>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="intro__kicker">{{.CV.Location}} · {{.CV.Updated}}</p>
+      <h1 class="intro__name" id="page-title">{{.CV.Name}}</h1>
+      <p class="intro__role">{{.Variant.Role}}<span class="intro__focus"> — {{.Variant.Focus}}</span></p>
+
+      <div class="intro__bottom">
+        <ul class="contact" aria-label="Contact">
+          <li><span class="contact__label">Email</span><a href="mailto:{{.CV.Email}}">{{.CV.Email}}</a></li>
+          <li><span class="contact__label">GitHub</span><a href="{{.CV.GitHubURL}}" rel="me noopener">{{.CV.GitHubLabel}}</a></li>
+          <li><span class="contact__label">LinkedIn</span><a href="{{.CV.LinkedInURL}}" rel="me noopener">{{.CV.LinkedInLabel}}</a></li>
+        </ul>
+
+        <div class="intro__actions">
+          <div class="switch" aria-label="CV focus">
+            {{range .Links}}
+            <a class="switch__btn{{if .Current}} is-current{{end}}" href="{{.Href}}"{{if .Current}} aria-current="page"{{end}}>{{.Label}}</a>
+            {{end}}
+          </div>
+          <a class="btn" href="{{.Variant.PDF}}" download>Download PDF <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <nav class="rail" aria-label="Sections">
+        <p class="rail__title">On this page</p>
+        <a href="#profile" data-nav="profile"><span>01</span> Profile</a>
+        <a href="#experience" data-nav="experience"><span>02</span> Experience</a>
+        <a href="#projects" data-nav="projects"><span>03</span> Projects</a>
+        <a href="#education" data-nav="education"><span>04</span> Education</a>
+        <a href="#awards" data-nav="awards"><span>05</span> Awards</a>
+        <a href="#skills" data-nav="skills"><span>06</span> Skills</a>
+      </nav>
+
+      <main id="main" class="main">
+        <section id="profile" class="section">
+          <div class="section__head">
+            <span class="section__num" aria-hidden="true">01</span>
+            <h2>Profile</h2>
+          </div>
+          <p class="lede">{{.Variant.Summary}}</p>
+        </section>
+
+        <section id="experience" class="section">
+          <div class="section__head">
+            <span class="section__num" aria-hidden="true">02</span>
+            <h2>Experience</h2>
+          </div>
+          {{range .CV.Experience}}
+          <article class="entry">
+            <div class="entry__head">
+              <h3 class="entry__title">{{.Role}}<span class="entry__org">{{.Org}}</span></h3>
+              <span class="entry__period">{{.Period}}</span>
+            </div>
+            <p class="entry__meta entry__meta--mono">{{.Meta}}</p>
+            <ul class="points">
+              {{range .Points}}<li>{{.}}</li>{{end}}
+            </ul>
+          </article>
+          {{end}}
+        </section>
+
+        <section id="projects" class="section">
+          <div class="section__head">
+            <span class="section__num" aria-hidden="true">03</span>
+            <h2>{{.Variant.ProjectsTitle}}</h2>
+          </div>
+          {{range .Variant.Projects}}
+          <article class="entry">
+            <div class="entry__head">
+              <h3 class="entry__title">{{.Name}}</h3>
+              {{if .Period}}<span class="entry__period">{{.Period}}</span>{{end}}
+            </div>
+            <p class="entry__body">{{.Description}}</p>
+            <div class="entry__foot">
+              {{if .Tags}}<span class="tags">{{join .Tags " · "}}</span>{{end}}
+              {{if .LinkURL}}<a class="link" href="{{.LinkURL}}" rel="noopener">{{.LinkLabel}} <span aria-hidden="true">↗</span></a>{{end}}
+            </div>
+          </article>
+          {{end}}
+        </section>
+
+        <section id="education" class="section">
+          <div class="section__head">
+            <span class="section__num" aria-hidden="true">04</span>
+            <h2>{{.Variant.EducationTitle}}</h2>
+          </div>
+          {{range .Variant.Education}}
+          <article class="entry entry--tight">
+            <div class="entry__head">
+              <h3 class="entry__title">{{.School}}</h3>
+              <span class="entry__period">{{.Period}}</span>
+            </div>
+            {{if .Degree}}<p class="entry__meta">{{.Degree}}</p>{{end}}
+          </article>
+          {{end}}
+          {{if .Variant.Additional}}
+          <div class="subblock">
+            <p class="eyebrow">Additional study</p>
+            <ul class="rows">
+              {{range .Variant.Additional}}
+              <li class="rows__item">
+                <span class="rows__name">{{.Name}}</span>
+                <span class="rows__where">{{.Where}}</span>
+                <span class="rows__year">{{.Year}}</span>
+              </li>
+              {{end}}
+            </ul>
+          </div>
+          {{end}}
+        </section>
+
+        <section id="awards" class="section">
+          <div class="section__head">
+            <span class="section__num" aria-hidden="true">05</span>
+            <h2>Awards</h2>
+          </div>
+          <ul class="awards">
+            {{range .CV.Awards}}
+            <li class="award">
+              <span class="award__year">{{.Year}}</span>
+              <span class="award__body">
+                <span class="award__title">{{.Title}}</span>
+                {{if .Issuer}}<span class="award__issuer">{{.Issuer}}</span>{{end}}
+              </span>
+            </li>
+            {{end}}
+          </ul>
+        </section>
+
+        <section id="skills" class="section">
+          <div class="section__head">
+            <span class="section__num" aria-hidden="true">06</span>
+            <h2>Technical skills</h2>
+          </div>
+          <dl class="skills">
+            {{range .Variant.Skills}}
+            <div class="skills__row">
+              <dt>{{.Group}}</dt>
+              <dd>{{join .Items " · "}}</dd>
+            </div>
+            {{end}}
+          </dl>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>{{.CV.Name}} · {{.CV.Location}}</span>
+      <span>Built with Go · hosted on GitHub Pages</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
+      if (!('IntersectionObserver' in window)) return;
+      var sections = links.map(function (l) {
+        return document.getElementById(l.getAttribute('data-nav'));
+      }).filter(Boolean);
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          links.forEach(function (l) {
+            l.classList.toggle('is-active', l.getAttribute('data-nav') === e.target.id);
+          });
+        });
+      }, { rootMargin: '-15% 0px -70% 0px' });
+      sections.forEach(function (s) { io.observe(s); });
+    })();
+  </script>
+</body>
+</html>

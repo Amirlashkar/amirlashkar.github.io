@@ -1,0 +1,6 @@
+# Build output (created by `go run .` and by the GitHub Actions workflow)
+/dist/
+
+# Local tooling
+.DS_Store
+*.log
