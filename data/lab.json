@@ -1,0 +1,74 @@
+{
+  "title": "Personal Lab",
+  "summary": "A collection of books, everyday experiments, and reflections beyond my CV.",
+  "books": [
+    {
+      "title": "Building Applications with AI Agents",
+      "subtitle": "Designing and Implementing Multiagent Systems",
+      "author": "Michael Albada",
+      "publisher": "O’Reilly",
+      "topic": "Agent systems",
+      "theme": "orange",
+      "url": "https://www.oreilly.com/library/view/building-applications-with/9781098176495/"
+    },
+    {
+      "title": "Hands-On Large Language Models",
+      "subtitle": "Language Understanding and Generation",
+      "author": "Jay Alammar & Maarten Grootendorst",
+      "publisher": "O’Reilly",
+      "topic": "Language models",
+      "theme": "cyan",
+      "url": "https://www.oreilly.com/library/view/hands-on-large-language/9781098150952/"
+    },
+    {
+      "title": "Thinking, Fast and Slow",
+      "author": "Daniel Kahneman",
+      "topic": "Decision-making",
+      "theme": "lavender",
+      "url": "https://us.macmillan.com/books/9780374533557/thinkingfastandslow/"
+    },
+    {
+      "title": "A Thousand Brains",
+      "subtitle": "A New Theory of Intelligence",
+      "author": "Jeff Hawkins",
+      "topic": "Neuroscience & intelligence",
+      "theme": "cyan",
+      "url": "https://www.hachettebookgroup.com/titles/jeff-hawkins/a-thousand-brains/9781541675797/"
+    },
+    {
+      "title": "Sapiens",
+      "subtitle": "A Brief History of Humankind",
+      "author": "Yuval Noah Harari",
+      "topic": "Human history",
+      "theme": "orange",
+      "url": "https://www.ynharari.com/book/sapiens/"
+    },
+    {
+      "title": "Nexus",
+      "subtitle": "A Brief History of Information Networks from the Stone Age to AI",
+      "author": "Yuval Noah Harari",
+      "topic": "Information networks",
+      "theme": "lavender",
+      "url": "https://www.ynharari.com/book/nexus/"
+    }
+  ],
+  "experiments": [
+    {
+      "title": "Automating University Meal Reservations",
+      "summary": "I found myself repeating the same meal-reservation process on my university’s dining website every week, so I built a web automation bot to handle it for me. It scraped the weekly menu, selected meals based on my usual preferences, and placed the reservations automatically. All I needed to do was keep my dining account topped up.",
+      "steps": ["Read the weekly menu", "Select preferred meals", "Reserve meals"],
+      "tags": ["Web scraping", "Preference-based selection", "Workflow automation"]
+    }
+  ],
+  "reflections": [
+    {
+      "title": "My Year with ChatGPT",
+      "year": "2026",
+      "description": "A visual snapshot of the ideas and disciplines I explored throughout the year, from neuroscience and machine learning to statistics, electronics, and music.",
+      "image": "static/art/year-with-chatgpt-2026.png",
+      "alt": "Retro 2026 sticker sheet with neural networks, brain scans, statistics, flood imagery, large language models, electronics, and a musical instrument.",
+      "width": 1122,
+      "height": 1402
+    }
+  ]
+}

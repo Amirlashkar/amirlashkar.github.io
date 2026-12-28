@@ -13,6 +13,7 @@
   <link rel="icon" type="image/svg+xml" href="static/favicon.svg">
   <link rel="stylesheet" href="static/fonts/fonts.css">
   <link rel="stylesheet" href="static/style.css">
+  <script src="static/hero.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -23,15 +24,27 @@
         <span class="monogram" aria-hidden="true">{{initials .CV.Name}}</span>
         <span class="masthead__name">{{.CV.Name}}</span>
       </div>
-      <span class="masthead__meta">Curriculum Vitae · {{.CV.Updated}}</span>
+      <nav class="switch" aria-label="Website pages">
+            {{range .Links}}
+            <a class="switch__btn{{if .Current}} is-current{{end}}" href="{{.Href}}"{{if .Current}} aria-current="page"{{end}}>{{.Label}}</a>
+            {{end}}
+          </nav>
     </div>
   </header>
 
   <div class="wrap">
     <section class="intro" aria-labelledby="page-title">
-      <p class="intro__kicker">{{.CV.Location}} · {{.CV.Updated}}</p>
-      <h1 class="intro__name" id="page-title">{{.CV.Name}}</h1>
-      <p class="intro__role">{{.Variant.Role}}<span class="intro__focus"> — {{.Variant.Focus}}</span></p>
+      <div class="intro__hero">
+        <div class="intro__identity">
+          <p class="intro__kicker">{{.CV.Location}} · {{.CV.Updated}}</p>
+          <h1 class="intro__name" id="page-title">{{.CV.Name}}</h1>
+          <p class="intro__role">{{.Variant.Role}}<span class="intro__focus"> — {{.Variant.Focus}}</span></p>
+        </div>
+        <div class="hero-art" data-hero="{{if eq .Variant.Key "medical"}}brain{{else}}graph{{end}}" hidden>
+          <canvas class="hero-art__canvas" aria-hidden="true"></canvas>
+          <button class="hero-art__toggle" type="button" aria-pressed="false" hidden>Pause motion</button>
+        </div>
+      </div>
 
       <div class="intro__bottom">
         <ul class="contact" aria-label="Contact">
@@ -41,11 +54,7 @@
         </ul>
 
         <div class="intro__actions">
-          <div class="switch" aria-label="CV focus">
-            {{range .Links}}
-            <a class="switch__btn{{if .Current}} is-current{{end}}" href="{{.Href}}"{{if .Current}} aria-current="page"{{end}}>{{.Label}}</a>
-            {{end}}
-          </div>
+          
           <a class="btn" href="{{.Variant.PDF}}" download>Download PDF <span aria-hidden="true">↓</span></a>
         </div>
       </div>
@@ -177,6 +186,7 @@
   </div>
 
   <footer class="footer">
+    {{template "equalizer" .}}
     <div class="wrap footer__inner">
       <span>{{.CV.Name}} · {{.CV.Location}}</span>
       <span>Built with Go · hosted on GitHub Pages</span>

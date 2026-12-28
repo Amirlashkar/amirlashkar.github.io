@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Lab.Title}} — {{.CV.Name}}</title>
+  <meta name="description" content="{{.Lab.Summary}}">
+  <meta name="author" content="{{.CV.Name}}">
+  <meta name="theme-color" content="#090d20">
+  <meta property="og:title" content="{{.Lab.Title}} — {{.CV.Name}}">
+  <meta property="og:description" content="{{.Lab.Summary}}">
+  <link rel="icon" type="image/svg+xml" href="static/favicon.svg">
+  <link rel="stylesheet" href="static/fonts/fonts.css">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body class="lab-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead__inner">
+      <div class="masthead__id">
+        <span class="monogram" aria-hidden="true">{{initials .CV.Name}}</span>
+        <span class="masthead__name">{{.CV.Name}}</span>
+      </div>
+      <nav class="switch lab-nav" aria-label="Website pages">
+        {{range .Links}}
+        <a class="switch__btn{{if .Current}} is-current{{end}}" href="{{.Href}}"{{if .Current}} aria-current="page"{{end}}>{{.Label}}</a>
+        {{end}}
+      </nav>
+    </div>
+  </header>
+  <div class="wrap">
+    <section class="lab-intro" aria-labelledby="page-title">
+      <h1 class="intro__name lab-title" id="page-title">{{.Lab.Title}}</h1>
+      <p class="lede">{{.Lab.Summary}}</p>
+      <nav class="lab-jump" aria-label="Lab sections">
+        <a href="#bookshelf">Bookshelf <span aria-hidden="true">↓</span></a>
+        <a href="#experiments">Experiments <span aria-hidden="true">↓</span></a>
+        <a href="#reflections">Annual reflections <span aria-hidden="true">↓</span></a>
+      </nav>
+    </section>
+    <main id="main" class="lab-main">
+      <section id="bookshelf" class="section">
+        <div class="section__head">
+          <h2>Bookshelf</h2>
+          <span class="lab-section-count">{{len .Lab.Books}} books</span>
+        </div>
+        <ul class="bookshelf">
+          {{range .Lab.Books}}
+          <li class="book-card" data-theme="{{.Theme}}">
+            <div class="book-card__content">
+              <p class="book-card__topic">{{.Topic}}{{if .Publisher}} · {{.Publisher}}{{end}}</p>
+              <h3 class="book-card__title"><a href="{{.URL}}" target="_blank" rel="noopener noreferrer">{{.Title}} <span aria-hidden="true">↗</span></a></h3>
+              {{if .Subtitle}}<p class="book-card__subtitle">{{.Subtitle}}</p>{{end}}
+              <p class="book-card__author">{{.Author}}</p>
+            </div>
+          </li>
+          {{end}}
+        </ul>
+      </section>
+      <section id="experiments" class="section">
+        <div class="section__head"><h2>Experiments</h2></div>
+        {{range .Lab.Experiments}}
+        <article class="lab-experiment">
+          <h3>{{.Title}}</h3>
+          <p>{{.Summary}}</p>
+          <ol class="experiment-flow" aria-label="Automation workflow">
+            {{range .Steps}}<li>{{.}}</li>{{end}}
+          </ol>
+          <div class="entry__foot"><span class="tags">{{join .Tags " · "}}</span></div>
+        </article>
+        {{end}}
+      </section>
+      <section id="reflections" class="section">
+        <div class="section__head"><h2>Annual reflections</h2></div>
+        {{range .Lab.Reflections}}
+        <article class="reflection">
+          <a class="reflection__art" href="{{.Image}}" target="_blank" rel="noopener" aria-label="View {{.Title}} {{.Year}} artwork at full resolution">
+            <img src="{{.Image}}" alt="{{.Alt}}" width="{{.Width}}" height="{{.Height}}" loading="lazy">
+          </a>
+          <div class="reflection__text">
+            <p class="reflection__year">{{.Year}}</p>
+            <h3>{{.Title}}</h3>
+            <p>{{.Description}}</p>
+            <a class="link" href="{{.Image}}" target="_blank" rel="noopener">View full artwork <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        {{end}}
+      </section>
+    </main>
+  </div>
+  <footer class="footer">
+    {{template "equalizer" .}}
+    <div class="wrap footer__inner">
+      <span>{{.CV.Name}} · {{.CV.Location}}</span>
+      <span>Built with Go · hosted on GitHub Pages</span>
+    </div>
+  </footer>
+</body>
+</html>

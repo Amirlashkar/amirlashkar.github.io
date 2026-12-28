@@ -1,4 +1,4 @@
-// Command cv-site renders a static CV website from data/cv.json and the
+// Command cv-site renders a static CV website and Personal Lab from data/ and the
 // templates in templates/, then copies the static/ assets into the output
 // directory. The output directory (default "dist") is what GitHub Pages serves.
 package main
@@ -89,7 +89,7 @@ type CV struct {
 	Variants      []Variant    `json:"variants"`
 }
 
-// VariantLink is one entry of the Applied ML / Medical AI switch.
+// VariantLink is one entry of the site-wide page switch.
 type VariantLink struct {
 	Key     string
 	Label   string
@@ -102,6 +102,60 @@ type Page struct {
 	CV      CV
 	Variant Variant
 	Links   []VariantLink
+}
+
+// The Personal Lab is deliberately independent of the professional CV data.
+type Book struct {
+	Title     string `json:"title"`
+	Subtitle  string `json:"subtitle"`
+	Author    string `json:"author"`
+	Publisher string `json:"publisher"`
+	Topic     string `json:"topic"`
+	Theme     string `json:"theme"`
+	URL       string `json:"url"`
+}
+
+type Experiment struct {
+	Title   string   `json:"title"`
+	Summary string   `json:"summary"`
+	Steps   []string `json:"steps"`
+	Tags    []string `json:"tags"`
+}
+
+type Reflection struct {
+	Title       string `json:"title"`
+	Year        string `json:"year"`
+	Description string `json:"description"`
+	Image       string `json:"image"`
+	Alt         string `json:"alt"`
+	Width       int    `json:"width"`
+	Height      int    `json:"height"`
+}
+
+type Lab struct {
+	Title       string       `json:"title"`
+	Summary     string       `json:"summary"`
+	Books       []Book       `json:"books"`
+	Experiments []Experiment `json:"experiments"`
+	Reflections []Reflection `json:"reflections"`
+}
+
+type LabPage struct {
+	CV    CV
+	Lab   Lab
+	Links []VariantLink
+}
+
+func pageLinks(cv CV, current string) []VariantLink {
+	links := make([]VariantLink, 0, len(cv.Variants)+1)
+	for i, v := range cv.Variants {
+		href := "index.html"
+		if i > 0 {
+			href = v.Key + ".html"
+		}
+		links = append(links, VariantLink{Key: v.Key, Label: v.Label, Href: href, Current: v.Key == current})
+	}
+	return append(links, VariantLink{Key: "lab", Label: "Personal Lab", Href: "lab.html", Current: current == "lab"})
 }
 
 func main() {
@@ -133,6 +187,15 @@ func run(out string) error {
 		return fmt.Errorf("data/cv.json has no variants")
 	}
 
+	labRaw, err := assets.ReadFile("data/lab.json")
+	if err != nil {
+		return fmt.Errorf("read lab data: %w", err)
+	}
+	var lab Lab
+	if err := json.Unmarshal(labRaw, &lab); err != nil {
+		return fmt.Errorf("parse data/lab.json: %w", err)
+	}
+
 	tmpl, err := template.New("index.html").Funcs(template.FuncMap{
 		"join": strings.Join,
 		"initials": func(name string) string {
@@ -152,19 +215,15 @@ func run(out string) error {
 
 	pages := make([][]byte, len(cv.Variants))
 	for i, v := range cv.Variants {
-		links := make([]VariantLink, len(cv.Variants))
-		for j, o := range cv.Variants {
-			href := "index.html"
-			if j > 0 {
-				href = o.Key + ".html"
-			}
-			links[j] = VariantLink{Key: o.Key, Label: o.Label, Href: href, Current: i == j}
-		}
 		var buf bytes.Buffer
-		if err := tmpl.ExecuteTemplate(&buf, "index.html", Page{CV: cv, Variant: v, Links: links}); err != nil {
+		if err := tmpl.ExecuteTemplate(&buf, "index.html", Page{CV: cv, Variant: v, Links: pageLinks(cv, v.Key)}); err != nil {
 			return fmt.Errorf("render %s: %w", v.Key, err)
 		}
 		pages[i] = buf.Bytes()
+	}
+	var labPage bytes.Buffer
+	if err := tmpl.ExecuteTemplate(&labPage, "lab.html", LabPage{CV: cv, Lab: lab, Links: pageLinks(cv, "lab")}); err != nil {
+		return fmt.Errorf("render personal lab: %w", err)
 	}
 
 	if err := os.RemoveAll(clean); err != nil {
@@ -181,6 +240,9 @@ func run(out string) error {
 		if err := os.WriteFile(filepath.Join(clean, name), pages[i], 0o644); err != nil {
 			return fmt.Errorf("write %s: %w", name, err)
 		}
+	}
+	if err := os.WriteFile(filepath.Join(clean, "lab.html"), labPage.Bytes(), 0o644); err != nil {
+		return fmt.Errorf("write lab.html: %w", err)
 	}
 	// GitHub Pages serves unknown paths from /404.html; point them at the
 	// default CV page.

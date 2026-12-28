@@ -4,3 +4,6 @@
 # Local tooling
 .DS_Store
 *.log
+
+# Local conversation exports (never publish)
+conv.json
