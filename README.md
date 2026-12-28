@@ -16,8 +16,9 @@ downloadable PDF résumé.
 
 - **Go 1.24+**, standard library only — a small `html/template` static site
   generator, no third-party modules.
-- **Vanilla CSS** with light/dark themes and self-hosted fonts (Newsreader,
-  IBM Plex Sans, IBM Plex Mono — latin subset, SIL Open Font License).
+- **Vanilla CSS** retro-pixel theme — midnight navy canvas, bitmap display type,
+  coral-orange accent, sparse pixel motifs — with self-hosted fonts (Pixelify
+  Sans, IBM Plex Sans, IBM Plex Mono — latin subset, SIL Open Font License).
 - **No client-side framework and no external requests**; everything needed is
   bundled at build time.
 
@@ -27,7 +28,7 @@ downloadable PDF résumé.
 data/cv.json              All CV content and both variants (summary, projects, skills, PDF path)
 templates/index.html      Single Go template rendered once per variant
 main.go                   Builds HTML pages, copies assets, adds 404.html and .nojekyll
-static/                   CSS, favicon, fonts, and PDF résumés
+static/                   CSS, favicon, fonts, pixel skyline art, and PDF résumés
 .github/workflows/        GitHub Actions workflow that builds dist/ and publishes it
 go.mod                    Module definition (no dependencies)
 ```
