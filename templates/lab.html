@@ -63,10 +63,15 @@
         <article class="lab-experiment">
           <h3>{{.Title}}</h3>
           <p>{{.Summary}}</p>
-          <ol class="experiment-flow" aria-label="Automation workflow">
+          <ol class="experiment-flow" aria-label="{{if .FlowLabel}}{{.FlowLabel}}{{else}}Automation workflow{{end}}">
             {{range .Steps}}<li>{{.}}</li>{{end}}
           </ol>
-          <div class="entry__foot"><span class="tags">{{join .Tags " · "}}</span></div>
+          <div class="entry__foot">
+            <span class="tags">{{join .Tags " · "}}</span>
+            {{if .Links}}<div class="experiment-links">
+              {{range .Links}}<a class="link" href="{{.URL}}" target="_blank" rel="noopener noreferrer">{{.Label}} <span aria-hidden="true">↗</span></a>{{end}}
+            </div>{{end}}
+          </div>
         </article>
         {{end}}
       </section>

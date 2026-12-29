@@ -1067,6 +1067,9 @@ a {
   background: var(--surface);
   padding: clamp(1.05rem,3vw,2rem);
 }
+.lab-experiment + .lab-experiment { margin-top: 1.25rem; }
+.experiment-links { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; }
+.experiment-links .link { white-space: nowrap; }
 .lab-experiment h3, .reflection h3 { margin: 0; font: 600 clamp(1.5rem, 3vw, 2.1rem)/1.2 var(--display); }
 .lab-experiment p, .reflection__text > p:not(.reflection__year) { color: var(--ink-2); max-width: 68ch; margin: .7rem 0 0; line-height: 1.7; }
 .experiment-flow {

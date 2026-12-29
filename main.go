@@ -115,11 +115,18 @@ type Book struct {
 	URL       string `json:"url"`
 }
 
+type ExperimentLink struct {
+	Label string `json:"label"`
+	URL   string `json:"url"`
+}
+
 type Experiment struct {
-	Title   string   `json:"title"`
-	Summary string   `json:"summary"`
-	Steps   []string `json:"steps"`
-	Tags    []string `json:"tags"`
+	Title     string           `json:"title"`
+	Summary   string           `json:"summary"`
+	FlowLabel string           `json:"flow_label"`
+	Steps     []string         `json:"steps"`
+	Tags      []string         `json:"tags"`
+	Links     []ExperimentLink `json:"links"`
 }
 
 type Reflection struct {

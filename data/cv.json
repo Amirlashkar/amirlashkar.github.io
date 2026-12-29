@@ -1,6 +1,6 @@
 {
   "name": "Amirreza Lashkarboluki",
-  "updated": "November 2026",
+  "updated": "December 2026",
   "location": "Tehran, Iran",
   "email": "amireza1422@gmail.com",
   "github_url": "https://github.com/Amirlashkar",
@@ -81,8 +81,9 @@
       ],
       "additional": [],
       "skills": [
-        {"group": "Languages & frameworks", "items": ["Python", "PyTorch", "OpenCV", "MNE", "FastAPI"]},
-        {"group": "Cloud & tooling", "items": ["AWS SageMaker", "Docker", "Git", "Linux"]}
+        {"group": "Languages & frameworks", "items": ["Python", "PyTorch", "OpenCV", "MNE", "FastAPI", "Go", "Rust"]},
+        {"group": "Backend & systems", "items": ["PostgreSQL", "HTTP APIs", "WebSockets", "Ratatui", "Crossterm", "Unicode & RTL rendering"]},
+        {"group": "Cloud & tooling", "items": ["AWS SageMaker", "Docker", "Git", "Linux", "Bash", "Termux", "Tailscale"]}
       ],
       "pdf": "static/pdf/Amirreza_Lashkarboluki_Applied_ML.pdf"
     },

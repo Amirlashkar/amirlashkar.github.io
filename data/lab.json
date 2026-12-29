@@ -54,6 +54,35 @@
   ],
   "experiments": [
     {
+      "title": "TermoChat — Real-time terminal messenger",
+      "summary": "An experiment in self-hosted, cross-platform messaging with a Go server and a Rust terminal client. It supports live WebSocket chat, public and unlisted rooms, authenticated image and video transfers stored in PostgreSQL, and Persian right-to-left rendering on Termux using FriBidi. The client runs on macOS and Android through Termux.",
+      "flow_label": "Client–server architecture",
+      "steps": [
+        "Rust terminal client",
+        "Go HTTP & WebSocket server",
+        "PostgreSQL attachment storage"
+      ],
+      "tags": [
+        "Go",
+        "Rust",
+        "PostgreSQL",
+        "WebSockets",
+        "Ratatui",
+        "FriBidi",
+        "Termux"
+      ],
+      "links": [
+        {
+          "label": "Server code",
+          "url": "https://github.com/Amirlashkar/TermoChat"
+        },
+        {
+          "label": "Client code",
+          "url": "https://github.com/Amirlashkar/TermoChatClient"
+        }
+      ]
+    },
+    {
       "title": "Automating University Meal Reservations",
       "summary": "I found myself repeating the same meal-reservation process on my university’s dining website every week, so I built a web automation bot to handle it for me. It scraped the weekly menu, selected meals based on my usual preferences, and placed the reservations automatically. All I needed to do was keep my dining account topped up.",
       "steps": ["Read the weekly menu", "Select preferred meals", "Reserve meals"],

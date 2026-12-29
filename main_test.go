@@ -35,6 +35,28 @@ func TestBuildPages(t *testing.T) {
 			t.Errorf("lab.html is missing %s", section)
 		}
 	}
+	for _, marker := range []string{
+		"TermoChat", "Client–server architecture", "PostgreSQL attachment storage",
+		`href="https://github.com/Amirlashkar/TermoChat"`,
+		`href="https://github.com/Amirlashkar/TermoChatClient"`,
+		"Automating University Meal Reservations",
+	} {
+		if !bytes.Contains(lab, []byte(marker)) {
+			t.Errorf("lab.html is missing %s", marker)
+		}
+	}
+	applied, err := os.ReadFile(filepath.Join(out, "index.html"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, skill := range []string{"Go · Rust", "PostgreSQL", "WebSockets", "Ratatui", "Termux", "Tailscale"} {
+		if !bytes.Contains(applied, []byte(skill)) {
+			t.Errorf("index.html is missing skill %s", skill)
+		}
+	}
+	if bytes.Contains(applied, []byte("TermoChat")) {
+		t.Error("TermoChat should be an experiment in Personal Lab, not a CV project")
+	}
 	if _, err := os.Stat(filepath.Join(out, "static", "art", "year-with-chatgpt-2026.png")); err != nil {
 		t.Fatal(err)
 	}
